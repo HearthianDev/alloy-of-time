@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "net.HearthianDev.alloyOfTime.mixin.client",
+	"package": "net.HearthianDev.alloyoftime.mixin.client",
 	"compatibilityLevel": "JAVA_17",
 	"client": [
 		"ExampleClientMixin"

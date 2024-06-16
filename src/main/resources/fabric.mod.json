@@ -17,10 +17,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"net.HearthianDev.alloyOfTime.AlloyOfTime"
+			"net.HearthianDev.alloyoftime.AlloyOfTime"
 		],
 		"client": [
-			"net.HearthianDev.alloyOfTime.AlloyOfTimeClient"
+			"net.HearthianDev.alloyoftime.AlloyOfTimeClient"
 		]
 	},
 	"mixins": [
