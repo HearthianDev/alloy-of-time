@@ -1,9 +1,13 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+
+import static net.HearthianDev.alloyoftime.AlloyOfTime.MODID;
+import net.minecraft.world.level.block.Block;
 
 public class Platinum {
     public static final Item RAW_PLATINUM, PLATINUM_INGOT, PLATINUM_DUST;
@@ -20,12 +24,12 @@ public class Platinum {
     }
 
     static {
-        RAW_PLATINUM = new Item(new Item.Settings());
-        PLATINUM_INGOT = new Item(new Item.Settings());
-        PLATINUM_DUST = new Item(new Item.Settings());
-        PLATINUM_ORE = new Block(AbstractBlock.Settings.create());
-        DEEPSLATE_PLATINUM_ORE = new Block(AbstractBlock.Settings.create());
-        RAW_PLATINUM_BLOCK = new Block(AbstractBlock.Settings.create());
-        PLATINUM_BLOCK = new Block(AbstractBlock.Settings.create());
+        RAW_PLATINUM = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "raw_platinum"))));
+        PLATINUM_INGOT = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "platinum_ingot"))));
+        PLATINUM_DUST = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "platinum_dust"))));
+        PLATINUM_ORE = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "platinum_ore"))));
+        DEEPSLATE_PLATINUM_ORE = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "deepslate_platinum_ore"))));
+        RAW_PLATINUM_BLOCK = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "raw_platinum_block"))));
+        PLATINUM_BLOCK = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "platinum_block"))));
     }
 }

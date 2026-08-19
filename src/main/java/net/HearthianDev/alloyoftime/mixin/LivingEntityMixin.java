@@ -1,11 +1,11 @@
 package net.HearthianDev.alloyoftime.mixin;
 
 import net.HearthianDev.alloyoftime.Interfaces.AotPlayer;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.util.Hand;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,17 +15,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {
     @Shadow
-    public ItemStack getStackInHand(Hand hand) {
+    public ItemStack getItemInHand(InteractionHand hand) {
         return null;
     }
 
-    @Inject(method = "tryUseTotem", at = @At("HEAD"))
-    public void awaken(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+    @Inject(method = "checkTotemDeathProtection", at = @At("HEAD"))
+    public void awaken(DamageSource killingDamage, CallbackInfoReturnable<Boolean> cir) {
         ItemStack itemStack = null;
 
-        for (Hand hand : Hand.values()) {
-            ItemStack itemStack2 = this.getStackInHand(hand);
-            if (!itemStack2.isOf(Items.TOTEM_OF_UNDYING)) continue;
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack itemStack2 = this.getItemInHand(hand);
+            if (!itemStack2.is(Items.TOTEM_OF_UNDYING)) continue;
             itemStack = itemStack2.copy();
             break;
         }

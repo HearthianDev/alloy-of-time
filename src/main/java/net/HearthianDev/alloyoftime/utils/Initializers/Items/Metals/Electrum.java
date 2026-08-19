@@ -1,9 +1,13 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+
+import static net.HearthianDev.alloyoftime.AlloyOfTime.MODID;
+import net.minecraft.world.level.block.Block;
 
 public class Electrum {
     public static final Item ELECTRUM_INGOT, ELECTRUM_DUST;
@@ -16,8 +20,8 @@ public class Electrum {
     }
 
     static {
-        ELECTRUM_INGOT = new Item(new Item.Settings());
-        ELECTRUM_DUST = new Item(new Item.Settings());
-        ELECTRUM_BLOCK = new Block(AbstractBlock.Settings.create());
+        ELECTRUM_INGOT = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "electrum_ingot"))));
+        ELECTRUM_DUST = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "electrum_dust"))));
+        ELECTRUM_BLOCK = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "electrum_block"))));
     }
 }

@@ -1,9 +1,13 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+
+import static net.HearthianDev.alloyoftime.AlloyOfTime.MODID;
+import net.minecraft.world.level.block.Block;
 
 public class Lead {
     public static final Item RAW_LEAD, LEAD_INGOT, LEAD_DUST;
@@ -20,12 +24,12 @@ public class Lead {
     }
 
     static {
-        RAW_LEAD = new Item(new Item.Settings());
-        LEAD_INGOT = new Item(new Item.Settings());
-        LEAD_DUST = new Item(new Item.Settings());
-        LEAD_ORE = new Block(AbstractBlock.Settings.create());
-        DEEPSLATE_LEAD_ORE = new Block(AbstractBlock.Settings.create());
-        RAW_LEAD_BLOCK = new Block(AbstractBlock.Settings.create());
-        LEAD_BLOCK = new Block(AbstractBlock.Settings.create());
+        RAW_LEAD = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "raw_lead"))));
+        LEAD_INGOT = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "lead_ingot"))));
+        LEAD_DUST = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "lead_dust"))));
+        LEAD_ORE = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "lead_ore"))));
+        DEEPSLATE_LEAD_ORE = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "deepslate_lead_ore"))));
+        RAW_LEAD_BLOCK = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "raw_lead_block"))));
+        LEAD_BLOCK = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "lead_block"))));
     }
 }

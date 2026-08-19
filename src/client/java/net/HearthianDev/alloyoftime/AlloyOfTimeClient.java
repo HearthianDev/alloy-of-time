@@ -4,8 +4,8 @@ import net.HearthianDev.alloyoftime.records.PlayerInitPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 
 
 public class AlloyOfTimeClient implements ClientModInitializer {
@@ -17,14 +17,16 @@ public class AlloyOfTimeClient implements ClientModInitializer {
 		//       - playS2C is for server -> client communication
 		//       - playC2S is for client -> server communication
 
-		PayloadTypeRegistry.playS2C().register(PlayerInitPayload.ID, PlayerInitPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(PlayerInitPayload.TYPE, PlayerInitPayload.CODEC);
 
-		ClientPlayNetworking.registerGlobalReceiver(PlayerInitPayload.ID, (payload, context) -> context.client().execute(() -> {
-			ClientPlayerEntity player = context.client().player;
+		ClientPlayNetworking.registerGlobalReceiver(PlayerInitPayload.TYPE, (payload, context) ->
+			context.client().execute(() -> {
+				Player player = context.client().player;
 
-			assert player != null;
-			player.sendMessage(Text.literal("[DEBUG] metal " + payload.initPlayer()));
-			player.sendMessage(Text.literal("[DEBUG] awakening " + payload.hasAwaken()));
-		}));
+				assert player != null;
+				player.sendSystemMessage(Component.literal("[DEBUG] metal " + payload.initPlayer()));
+				player.sendSystemMessage(Component.literal("[DEBUG] awakening " + payload.hasAwaken()));
+			})
+		);
 	}
 }

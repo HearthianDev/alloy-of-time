@@ -1,9 +1,13 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+import static net.HearthianDev.alloyoftime.AlloyOfTime.MODID;
 
 public class Aluminium {
     public static final Item RAW_ALUMINIUM, ALUMINIUM_INGOT, ALUMINIUM_DUST;
@@ -20,12 +24,12 @@ public class Aluminium {
     }
 
     static {
-        RAW_ALUMINIUM = new Item(new Item.Settings());
-        ALUMINIUM_INGOT = new Item(new Item.Settings());
-        ALUMINIUM_DUST = new Item(new Item.Settings());
-        ALUMINIUM_ORE = new Block(AbstractBlock.Settings.create());
-        DEEPSLATE_ALUMINIUM_ORE = new Block(AbstractBlock.Settings.create());
-        RAW_ALUMINIUM_BLOCK = new Block(AbstractBlock.Settings.create());
-        ALUMINIUM_BLOCK = new Block(AbstractBlock.Settings.create());
+        RAW_ALUMINIUM = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "raw_aluminium"))));
+        ALUMINIUM_INGOT = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "aluminium_ingot"))));
+        ALUMINIUM_DUST = new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "aluminium_dust"))));
+        ALUMINIUM_ORE = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "aluminium_ore"))));
+        DEEPSLATE_ALUMINIUM_ORE = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "deepslate_aluminium_ore"))));
+        RAW_ALUMINIUM_BLOCK = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "raw_aluminium_block"))));
+        ALUMINIUM_BLOCK = new Block(Block.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "aluminium_block"))));
     }
 }

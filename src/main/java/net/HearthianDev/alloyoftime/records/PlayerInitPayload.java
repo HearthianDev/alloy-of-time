@@ -1,28 +1,29 @@
 package net.HearthianDev.alloyoftime.records;
 
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
-import net.minecraft.network.packet.CustomPayload;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 import static net.HearthianDev.alloyoftime.AlloyOfTime.MODID;
 
-public record PlayerInitPayload(Integer initPlayer, Boolean hasAwaken) implements CustomPayload {
-    public static final Identifier PAYLOAD_ID =  Identifier.of(MODID, "initial_sync");
+public record PlayerInitPayload(Integer initPlayer, Boolean hasAwaken) implements CustomPacketPayload {
+    public static final Identifier PAYLOAD_ID =  Identifier.fromNamespaceAndPath(MODID, "initial_sync");
 
-    public static final CustomPayload.Id<PlayerInitPayload> ID = new CustomPayload.Id<>(PAYLOAD_ID);
+    public static final CustomPacketPayload.Type<PlayerInitPayload> TYPE = new CustomPacketPayload.Type<>(PAYLOAD_ID);
 
-    public static final PacketCodec<RegistryByteBuf, PlayerInitPayload> CODEC = PacketCodec.tuple(
-            PacketCodecs.INTEGER,
+    public static final StreamCodec<RegistryFriendlyByteBuf, PlayerInitPayload> CODEC = StreamCodec.composite(
+            ByteBufCodecs.INT,
             PlayerInitPayload::initPlayer,
-            PacketCodecs.BOOL,
+            ByteBufCodecs.BOOL,
             PlayerInitPayload::hasAwaken,
             PlayerInitPayload::new
     );
 
     @Override
-    public Id<? extends CustomPayload> getId() {
-        return ID;
+    public @NonNull Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 }

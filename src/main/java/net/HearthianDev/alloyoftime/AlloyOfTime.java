@@ -5,13 +5,12 @@ import net.HearthianDev.alloyoftime.records.PlayerInitPayload;
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals.*;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.network.PacketByteBuf;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+
 
 import static net.HearthianDev.alloyoftime.utils.Initializers.CreativeInventory.*;
 import static net.HearthianDev.alloyoftime.utils.Initializers.OreGeneration.initOreGeneration;
@@ -48,16 +47,13 @@ public class AlloyOfTime implements ModInitializer {
 
 		initOreGeneration();
 
-		Registry.register(Registries.ITEM_GROUP, Identifier.of(MODID, "alloyoftime"), ITEM_GROUP);
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MODID, "alloyoftime"), ITEM_GROUP);
 
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-			PacketByteBuf data = PacketByteBufs.create();
-			data.writeInt(((AotPlayer) handler.getPlayer()).aot_initPlayer());
-			data.writeBoolean(((AotPlayer) handler.getPlayer()).aot_hasAwaken());
+		ServerPlayConnectionEvents.JOIN.register((handler, _, server) ->
 			server.execute(() -> ServerPlayNetworking.send(handler.getPlayer(), new PlayerInitPayload(
 					((AotPlayer) handler.getPlayer()).aot_initPlayer(),
 					((AotPlayer) handler.getPlayer()).aot_hasAwaken()
-			)));
-		});
+			)))
+		);
 	}
 }

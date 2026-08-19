@@ -2,11 +2,12 @@ package net.HearthianDev.alloyoftime.mixin;
 
 import com.mojang.authlib.GameProfile;
 import net.HearthianDev.alloyoftime.Interfaces.AotPlayer;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -17,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.Optional;
 import java.util.Random;
 
-@Mixin(ServerPlayerEntity.class)
-public class ServerPlayerEntityMixin extends PlayerEntity implements AotPlayer {
+@Mixin(ServerPlayer.class)
+public class ServerPlayerEntityMixin extends Player implements AotPlayer {
 	@Unique
 	private Integer metal;
 	@Unique
@@ -27,28 +28,40 @@ public class ServerPlayerEntityMixin extends PlayerEntity implements AotPlayer {
 	@Unique
 	Random random = new Random();
 
-	public ServerPlayerEntityMixin(World world, BlockPos pos, float yaw, GameProfile gameProfile) {
-		super(world, pos, yaw, gameProfile);
+	public ServerPlayerEntityMixin(Level level, GameProfile profile) {
+		super(level, profile);
 	}
 
-	@Inject(method = "writeCustomDataToNbt", at = @At("TAIL"))
-	private void writeCustomDataToNbtMixin(NbtCompound tag, CallbackInfo ci) {
-		NbtCompound metalTag = new NbtCompound();
+	@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+	private void writeCustomDataToNbtMixin(ValueOutput output, CallbackInfo ci) {
 		if (aot_getMetal().isPresent()) {
-			metalTag.putInt("metal", this.metal);
+			output.putInt("aot_metal", this.metal);
 		}
-		metalTag.putBoolean("awaken", this.awaken);
-
-		tag.put("alloyoftime", metalTag);
-
+		output.putBoolean("aot_awaken", this.awaken);
 	}
+//	@Inject(method = "writeCustomDataToNbt", at = @At("TAIL"))
+//	private void writeCustomDataToNbtMixin(NbtCompound tag, CallbackInfo ci) {
+//		NbtCompound metalTag = new NbtCompound();
+//		if (aot_getMetal().isPresent()) {
+//			metalTag.putInt("metal", this.metal);
+//		}
+//		metalTag.putBoolean("awaken", this.awaken);
+//
+//		tag.put("alloyoftime", metalTag);
+//
+//	}
 
-	@Inject(method = "readCustomDataFromNbt", at = @At("TAIL"))
-	private void readCustomDataFromNbtMixin(NbtCompound tag, CallbackInfo ci) {
-		NbtCompound metalTag = tag.getCompound("alloyoftime");
-		this.metal = metalTag.contains("metal") ? metalTag.getInt("metal") : null;
-		this.awaken = metalTag.contains("awaken") && metalTag.getBoolean("awaken");
+	@Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+	private void readCustomDataFromNbtMixin(ValueInput input, CallbackInfo ci) {
+		this.metal = input.getInt("aot_metal").isPresent() ? input.getInt("aot_metal").get() : null;
+		this.awaken = input.getBooleanOr("aot_awaken", false);
 	}
+//	@Inject(method = "readCustomDataFromNbt", at = @At("TAIL"))
+//	private void readCustomDataFromNbtMixin(NbtCompound tag, CallbackInfo ci) {
+//		NbtCompound metalTag = tag.getCompound("alloyoftime");
+//		this.metal = metalTag.contains("metal") ? metalTag.getInt("metal") : null;
+//		this.awaken = metalTag.contains("awaken") && metalTag.getBoolean("awaken");
+//	}
 
 	@Unique
 	private Optional<Integer> aot_getMetal() {
@@ -76,12 +89,7 @@ public class ServerPlayerEntityMixin extends PlayerEntity implements AotPlayer {
 	}
 
 	@Shadow
-	public boolean isSpectator() {
-		return false;
-	}
-
-	@Shadow
-	public boolean isCreative() {
-		return false;
+	public @org.jspecify.annotations.Nullable GameType gameMode() {
+		return null;
 	}
 }
