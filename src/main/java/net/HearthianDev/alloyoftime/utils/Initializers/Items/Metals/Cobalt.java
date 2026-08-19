@@ -1,8 +1,7 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 
@@ -21,12 +20,12 @@ public class Cobalt {
     }
 
     static {
-        RAW_COBALT = new Item(new FabricItemSettings());
-        COBALT_INGOT = new Item(new FabricItemSettings());
-        COBALT_DUST = new Item(new FabricItemSettings());
-        COBALT_ORE = new Block(FabricBlockSettings.create());
-        DEEPSLATE_COBALT_ORE = new Block(FabricBlockSettings.create());
-        RAW_COBALT_BLOCK = new Block(FabricBlockSettings.create());
-        COBALT_BLOCK = new Block(FabricBlockSettings.create());
+        RAW_COBALT = new Item(new Item.Settings());
+        COBALT_INGOT = new Item(new Item.Settings());
+        COBALT_DUST = new Item(new Item.Settings());
+        COBALT_ORE = new Block(AbstractBlock.Settings.create());
+        DEEPSLATE_COBALT_ORE = new Block(AbstractBlock.Settings.create());
+        RAW_COBALT_BLOCK = new Block(AbstractBlock.Settings.create());
+        COBALT_BLOCK = new Block(AbstractBlock.Settings.create());
     }
 }

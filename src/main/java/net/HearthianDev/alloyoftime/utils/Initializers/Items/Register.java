@@ -11,11 +11,11 @@ import static net.HearthianDev.alloyoftime.AlloyOfTime.MODID;
 
 public class Register {
     public static void item(String path, Item item) {
-        Registry.register(Registries.ITEM, new Identifier(MODID, path), item);
+        Registry.register(Registries.ITEM, Identifier.of(MODID, path), item);
     }
 
     public static void blockItem(String path, Block block) {
-        Registry.register(Registries.BLOCK, new Identifier(MODID, path), block);
+        Registry.register(Registries.BLOCK, Identifier.of(MODID, path), block);
         item(path, new BlockItem(block, new Item.Settings()));
     }
 }

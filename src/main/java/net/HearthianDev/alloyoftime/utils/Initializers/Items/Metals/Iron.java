@@ -1,7 +1,6 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.minecraft.item.Item;
 
 public class Iron {
@@ -12,6 +11,6 @@ public class Iron {
     }
 
     static {
-        IRON_DUST = new Item(new FabricItemSettings());
+        IRON_DUST = new Item(new Item.Settings());
     }
 }

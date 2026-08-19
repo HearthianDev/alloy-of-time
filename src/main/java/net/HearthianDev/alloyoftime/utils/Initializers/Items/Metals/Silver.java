@@ -1,8 +1,7 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 
@@ -21,12 +20,12 @@ public class Silver {
     }
 
     static {
-        RAW_SILVER = new Item(new FabricItemSettings());
-        SILVER_INGOT = new Item(new FabricItemSettings());
-        SILVER_DUST = new Item(new FabricItemSettings());
-        SILVER_ORE = new Block(FabricBlockSettings.create());
-        DEEPSLATE_SILVER_ORE = new Block(FabricBlockSettings.create());
-        RAW_SILVER_BLOCK = new Block(FabricBlockSettings.create());
-        SILVER_BLOCK = new Block(FabricBlockSettings.create());
+        RAW_SILVER = new Item(new Item.Settings());
+        SILVER_INGOT = new Item(new Item.Settings());
+        SILVER_DUST = new Item(new Item.Settings());
+        SILVER_ORE = new Block(AbstractBlock.Settings.create());
+        DEEPSLATE_SILVER_ORE = new Block(AbstractBlock.Settings.create());
+        RAW_SILVER_BLOCK = new Block(AbstractBlock.Settings.create());
+        SILVER_BLOCK = new Block(AbstractBlock.Settings.create());
     }
 }

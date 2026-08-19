@@ -1,8 +1,7 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 
@@ -21,12 +20,12 @@ public class Lead {
     }
 
     static {
-        RAW_LEAD = new Item(new FabricItemSettings());
-        LEAD_INGOT = new Item(new FabricItemSettings());
-        LEAD_DUST = new Item(new FabricItemSettings());
-        LEAD_ORE = new Block(FabricBlockSettings.create());
-        DEEPSLATE_LEAD_ORE = new Block(FabricBlockSettings.create());
-        RAW_LEAD_BLOCK = new Block(FabricBlockSettings.create());
-        LEAD_BLOCK = new Block(FabricBlockSettings.create());
+        RAW_LEAD = new Item(new Item.Settings());
+        LEAD_INGOT = new Item(new Item.Settings());
+        LEAD_DUST = new Item(new Item.Settings());
+        LEAD_ORE = new Block(AbstractBlock.Settings.create());
+        DEEPSLATE_LEAD_ORE = new Block(AbstractBlock.Settings.create());
+        RAW_LEAD_BLOCK = new Block(AbstractBlock.Settings.create());
+        LEAD_BLOCK = new Block(AbstractBlock.Settings.create());
     }
 }

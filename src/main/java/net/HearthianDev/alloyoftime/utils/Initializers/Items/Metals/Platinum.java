@@ -1,8 +1,7 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 
@@ -21,12 +20,12 @@ public class Platinum {
     }
 
     static {
-        RAW_PLATINUM = new Item(new FabricItemSettings());
-        PLATINUM_INGOT = new Item(new FabricItemSettings());
-        PLATINUM_DUST = new Item(new FabricItemSettings());
-        PLATINUM_ORE = new Block(FabricBlockSettings.create());
-        DEEPSLATE_PLATINUM_ORE = new Block(FabricBlockSettings.create());
-        RAW_PLATINUM_BLOCK = new Block(FabricBlockSettings.create());
-        PLATINUM_BLOCK = new Block(FabricBlockSettings.create());
+        RAW_PLATINUM = new Item(new Item.Settings());
+        PLATINUM_INGOT = new Item(new Item.Settings());
+        PLATINUM_DUST = new Item(new Item.Settings());
+        PLATINUM_ORE = new Block(AbstractBlock.Settings.create());
+        DEEPSLATE_PLATINUM_ORE = new Block(AbstractBlock.Settings.create());
+        RAW_PLATINUM_BLOCK = new Block(AbstractBlock.Settings.create());
+        PLATINUM_BLOCK = new Block(AbstractBlock.Settings.create());
     }
 }

@@ -1,8 +1,7 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 
@@ -17,8 +16,8 @@ public class Electrum {
     }
 
     static {
-        ELECTRUM_INGOT = new Item(new FabricItemSettings());
-        ELECTRUM_DUST = new Item(new FabricItemSettings());
-        ELECTRUM_BLOCK = new Block(FabricBlockSettings.create());
+        ELECTRUM_INGOT = new Item(new Item.Settings());
+        ELECTRUM_DUST = new Item(new Item.Settings());
+        ELECTRUM_BLOCK = new Block(AbstractBlock.Settings.create());
     }
 }

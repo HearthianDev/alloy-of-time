@@ -1,8 +1,7 @@
 package net.HearthianDev.alloyoftime.utils.Initializers.Items.Metals;
 
 import net.HearthianDev.alloyoftime.utils.Initializers.Items.Register;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 
@@ -21,12 +20,12 @@ public class Aluminium {
     }
 
     static {
-        RAW_ALUMINIUM = new Item(new FabricItemSettings());
-        ALUMINIUM_INGOT = new Item(new FabricItemSettings());
-        ALUMINIUM_DUST = new Item(new FabricItemSettings());
-        ALUMINIUM_ORE = new Block(FabricBlockSettings.create());
-        DEEPSLATE_ALUMINIUM_ORE = new Block(FabricBlockSettings.create());
-        RAW_ALUMINIUM_BLOCK = new Block(FabricBlockSettings.create());
-        ALUMINIUM_BLOCK = new Block(FabricBlockSettings.create());
+        RAW_ALUMINIUM = new Item(new Item.Settings());
+        ALUMINIUM_INGOT = new Item(new Item.Settings());
+        ALUMINIUM_DUST = new Item(new Item.Settings());
+        ALUMINIUM_ORE = new Block(AbstractBlock.Settings.create());
+        DEEPSLATE_ALUMINIUM_ORE = new Block(AbstractBlock.Settings.create());
+        RAW_ALUMINIUM_BLOCK = new Block(AbstractBlock.Settings.create());
+        ALUMINIUM_BLOCK = new Block(AbstractBlock.Settings.create());
     }
 }
